@@ -4,6 +4,7 @@ from flask_cors import CORS
 import os
 import speech_recognition as sr
 from pydub import AudioSegment
+#pip install flask flask-cors SpeechRecognition pydub
 
 app = Flask(__name__)
 CORS(app)
@@ -42,6 +43,10 @@ def stt():
         import traceback
         print("❌ ERROR:", traceback.format_exc())
         return jsonify({"error": str(e)}), 500
+    
+@app.route("/ping", methods=["GET", "POST"])
+def ping():
+    return jsonify({"response": "pong"}), 200    
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))  # Render sẽ tự set biến PORT
